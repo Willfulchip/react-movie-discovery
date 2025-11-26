@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { NavLink, useNavigate, useSearchParams } from 'react-router-dom';
 import SearchIcon from '@mui/icons-material/Search';
 
 export function Header() {
@@ -16,13 +16,10 @@ export function Header() {
    }, []);
 
    useEffect(() => {
+      if (!searchTerm.trim()) return;
+
       const timer = setTimeout(() => {
-         if (searchTerm) {
-            navigate(`/search?query=${searchTerm}`);
-            setSearchTerm(searchTerm);
-         } else {
-            navigate('/');
-         }
+         navigate(`/search?query=${searchTerm}`);
       }, 500);
 
       return () => clearTimeout(timer);
@@ -31,23 +28,35 @@ export function Header() {
    return (
       <header className='header'>
          <h3>
-            <Link
+            <NavLink
                to='/'
                className='links'
                style={{ color: '#000', boxShadow: 'none' }}
                onClick={() => setSearchTerm('')}
             >
                Movie-Discovery
-            </Link>
+            </NavLink>
          </h3>
 
          <nav>
-            <Link to='/' className='links' onClick={() => setSearchTerm('')}>
+            <NavLink
+               to='/'
+               className={({ isActive }) =>
+                  isActive ? 'links active' : 'links'
+               }
+               onClick={() => setSearchTerm('')}
+            >
                Home
-            </Link>
-            <Link to='/watchlist' className='links'>
+            </NavLink>
+            <NavLink
+               to='/watchlist'
+               className={({ isActive }) =>
+                  isActive ? 'links active' : 'links'
+               }
+               onClick={() => setSearchTerm('')}
+            >
                Watch List
-            </Link>
+            </NavLink>
          </nav>
 
          <form

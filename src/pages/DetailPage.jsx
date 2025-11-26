@@ -10,6 +10,7 @@ export function DetailPage() {
       isLoading,
       error,
    } = useFetch(`https://api.themoviedb.org/3/movie/${movieId}?language=en-US`);
+
    const { watchList, addMovie, removeMovie } = useWatchList();
 
    const storedMovie = watchList.find((item) => item.id === Number(movieId));
@@ -43,6 +44,9 @@ export function DetailPage() {
       return null;
    }
 
+   const homepage = movie?.homepage || '';
+   const imdbId = movie?.imdb_id || '';
+
    return (
       <div className='detail-container'>
          <div className='detail-left'>
@@ -58,6 +62,41 @@ export function DetailPage() {
             <span className='release-date'>
                Release date:{movie.release_date}
             </span>
+
+            <div>
+               <span
+                  style={
+                     homepage === ''
+                        ? { display: 'none' }
+                        : { display: 'block' }
+                  }
+               >
+                  Official Website:
+                  <a
+                     href={homepage}
+                     target='_blank'
+                     rel='noopener noreferrer'
+                     className='links'
+                     style={{ boxShadow: 'none', wordBreak: 'break-all' }}
+                  >
+                     {homepage}
+                  </a>
+               </span>
+
+               <span>
+                  View on :
+                  <a
+                     href={`https://www.imdb.com/title/${imdbId}`}
+                     className='links'
+                     rel='noopener noreferrer'
+                     target='_blank'
+                     style={{ boxShadow: 'none' }}
+                  >
+                     IMDb
+                  </a>
+               </span>
+            </div>
+
             <span className='rating'>Rating:{movie.vote_average}</span>
 
             <div className='movie-control-area'>

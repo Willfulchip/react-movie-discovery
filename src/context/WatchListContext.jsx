@@ -17,16 +17,24 @@ function loadData() {
 export function WatchListProvider({ children }) {
    const [watchList, setWatchList] = useState(loadData);
 
-   function addMovie(movie) {
-      setWatchList((prev) => [...prev, movie]);
-      toast.success('Successfully added to Watchlist!');
+   function addMovies(movies) {
+      movies.forEach((movie) => {
+         setWatchList((prev) => [...prev, movie]);
+      });
+      toast.success('Successfully added to Watchlist!', {
+         position: 'bottom-center',
+      });
    }
 
-   function removeMovie(movieId) {
-      setWatchList((prevList) =>
-         prevList.filter((movie) => movie.id !== movieId)
-      );
-      toast.error('Removed from Watchlist.');
+   function removeMovies(movieIds) {
+      movieIds.forEach((id) => {
+         setWatchList((prevList) =>
+            prevList.filter((movie) => movie.id !== id)
+         );
+      });
+      toast.success('Successfully removed from Watchlist.', {
+         position: 'bottom-center',
+      });
    }
 
    useEffect(() => {
@@ -34,7 +42,7 @@ export function WatchListProvider({ children }) {
    }, [watchList]);
 
    return (
-      <WatchListContext.Provider value={{ watchList, addMovie, removeMovie }}>
+      <WatchListContext.Provider value={{ watchList, addMovies, removeMovies }}>
          {children}
       </WatchListContext.Provider>
    );

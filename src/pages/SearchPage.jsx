@@ -1,13 +1,37 @@
 import { useSearchParams } from 'react-router-dom';
+
 import { useFetch } from '../hooks/useFetch';
-import { MovieList } from '../components/MovieList';
-import { Pagination } from '../components/Pagination';
+import { useSortedMovies } from '../hooks/useSortedMovies';
+
 import { useState } from 'react';
+import { useWatchList } from '../context/WatchListContext';
+
+import { MovieGallery } from '../components/MovieGallery';
 
 export function SearchPage() {
    const [searchParams] = useSearchParams();
    const [currentPage, setCurrentPage] = useState(1);
    const query = searchParams.get('query');
+
+   const searchUrl = `https://api.themoviedb.org/3/search/movie?query=${query}&page=${currentPage}`;
+   const { data, isLoading, error } = useFetch(searchUrl, []);
+
+   const movies = data?.results || [];
+   const totalPage = data?.total_pages || 1;
+
+   const { sortedMovies, sortType, setSortType } = useSortedMovies(movies);
+
+   const { addMovies } = useWatchList();
+
+   function onPageChange(newPage) {
+      if (newPage > 0 && newPage <= totalPage) {
+         setCurrentPage(newPage);
+      }
+   }
+
+   function handleAdd(selectedMovies) {
+      addMovies(selectedMovies);
+   }
 
    if (!query) {
       return (
@@ -16,9 +40,6 @@ export function SearchPage() {
          </div>
       );
    }
-
-   const searchUrl = `https://api.themoviedb.org/3/search/movie?query=${query}&page=${currentPage}`;
-   const { data, isLoading, error } = useFetch(searchUrl, []);
 
    if (isLoading) {
       return (
@@ -36,26 +57,16 @@ export function SearchPage() {
       );
    }
 
-   const movies = data?.results || [];
-   const totalPage = data?.total_pages || 1;
-
-   function onPageChange(newPage) {
-      if (newPage > 0 && newPage <= totalPage) {
-         setCurrentPage(newPage);
-      }
-   }
-
    return (
-      <>
-         <div className='movie-container'>
-            <MovieList movies={movies} />
-         </div>
-
-         <Pagination
-            currentPage={currentPage}
-            totalPage={totalPage}
-            onPageChange={onPageChange}
-         />
-      </>
+      <MovieGallery
+         movies={sortedMovies}
+         mode='add'
+         onAction={handleAdd}
+         currentPage={currentPage}
+         totalPage={totalPage}
+         onPageChange={onPageChange}
+         sortType={sortType}
+         setSortType={setSortType}
+      />
    );
 }

@@ -1,11 +1,15 @@
-import { Header } from './components/Header';
-import { HomePage } from './pages/HomePage';
-import { Footer } from './components/Footer';
 import { Routes, Route } from 'react-router-dom';
+
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+import { ScrollToTopBar } from './components/ScrollToTopBtn';
+
+import { HomePage } from './pages/HomePage';
 import { DetailPage } from './pages/DetailPage';
 import { WatchListPage } from './pages/WatchListPage';
-import { WatchListProvider } from './context/WatchListContext';
 import { SearchPage } from './pages/SearchPage';
+
+import { WatchListProvider } from './context/WatchListContext';
 
 import { Toaster } from 'react-hot-toast';
 
@@ -24,6 +28,8 @@ export default function App() {
                <Route path='/watchlist' element={<WatchListPage />} />
                <Route path='/search' element={<SearchPage />} />
             </Routes>
+
+            <ScrollToTopBar />
 
             <Footer />
          </div>

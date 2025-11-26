@@ -96,6 +96,14 @@ nav {
    color: #000;
 }
 
+.links.active {
+   color: #000;
+}
+
+.links.active:hover {
+   box-shadow: none;
+}
+
 .detail-container {
    display: flex;
    align-items: center;
@@ -196,11 +204,153 @@ nav {
    animation: pulse 1.5s infinite;
 }
 
+.header-controls {
+   display: flex;
+   align-items: center;
+   gap: 1rem;
+   margin-bottom: 1rem;
+}
+
+.dropdown-container {
+   position: relative;
+}
+
+.dropdown-trigger {
+   padding: 0.2rem 0.5rem;
+   font-size: 1rem;
+   border: 1px solid transparent;
+   background-color: #007bff;
+   color: white;
+   border-radius: 8px;
+   cursor: pointer;
+   transition: all 0.3s;
+   display: flex;
+   align-items: center;
+   box-shadow: 0 2px 5px rgba(0, 123, 255, 0.2);
+}
+
+.dropdown-trigger:hover {
+   background-color: #006ce0;
+   transform: translateY(-3px);
+   box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.dropdown-trigger:active {
+   transform: translateY(-1px);
+   box-shadow: 0 3px 10px rgba(0, 123, 255, 0.2);
+}
+
+.dropdown-menu {
+   list-style: none;
+   position: absolute;
+   top: calc(100% + 8px);
+   left: 0;
+   z-index: 1000;
+   border-radius: 12px;
+   width: 100%;
+   background-color: #fff;
+   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+   padding: 2px;
+   animation: fadeIn 0.2s ease-out;
+   transform-origin: top center;
+}
+
+.dropdown-menu li {
+   padding: 5px 8px;
+   margin-top: 2px;
+   font-size: 1rem;
+   color: #333;
+   cursor: pointer;
+   border-radius: 8px;
+   transition: all 0.2s;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+}
+
+.dropdown-menu li:hover {
+   background-color: #f0f7ff;
+   color: #007bff;
+}
+
+.dropdown-menu li.active {
+   background-color: #e6f2ff;
+   color: #007bff;
+   font-weight: bold;
+}
+
+.action-container {
+   display: flex;
+   align-items: center;
+   gap: 5px;
+}
+
+.select-btn,
+.cancel-btn,
+.select-all-btn,
+.delete-btn,
+.add-btn {
+   padding: 0.4rem 0.5rem;
+   font-size: 1rem;
+   border: 1px solid transparent;
+   background-color: #007bff;
+   color: white;
+   border-radius: 8px;
+   cursor: pointer;
+   transition: all 0.3s;
+   box-shadow: 0 2px 5px rgba(0, 123, 255, 0.2);
+}
+
+.select-btn:hover,
+.cancel-btn:hover,
+.select-all-btn:hover,
+.delete-btn:hover,
+.add-btn:hover {
+   background-color: #006ce0;
+   color: #fff;
+   transform: translateY(-3px);
+   box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.select-btn:active,
+.cancel-btn:active,
+.select-all-btn:active,
+.delete-btn:active,
+.add-btn:active {
+   transform: translateY(-1px);
+   box-shadow: 0 3px 10px rgba(0, 123, 255, 0.2);
+}
+
+.delete-btn {
+   background-color: #eb1515;
+   box-shadow: 0 2px 5px rgba(255, 0, 0, 0.2);
+}
+
+.delete-btn:hover {
+   background-color: #d40303;
+   box-shadow: 0 4px 12px rgba(255, 0, 0, 0.3);
+}
+
+.delete-btn:active {
+   box-shadow: 0 3px 10px rgba(255, 0, 0, 0.2);
+}
+
 @keyframes pulse {
    0% {
       opacity: 0.6;
    }
    100% {
       opacity: 1;
+   }
+}
+
+@keyframes fadeIn {
+   from {
+      opacity: 0;
+      transform: translateY(-10px);
+   }
+   to {
+      opacity: 1;
+      transform: translateY(0);
    }
 }
